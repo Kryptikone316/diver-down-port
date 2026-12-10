@@ -22,14 +22,20 @@ Controls
   L1 + R1          mute
   SELECT + START   leave the game at once
 
-The game's own hints name keyboard keys: "Z" is the jump button (A) and "X" in the dive hint is the dive button (B).
-The button layout can be changed in keymap.ini.
+The game's hints on screen name these buttons (the desktop game names keyboard keys). Your game file is not changed;
+the replacement lines are in text.ini. The button layout can be changed in keymap.ini; if you move jump, dive or mute,
+adjust text.ini to match.
 
 Settings screen
-  Before the game starts a small screen offers Start game, Sound On/Off and Exit. The choice is saved in settings.ini.
+  Before the game starts a small screen offers Start game, Effects Full/Medium/Light, Sound On/Off and Exit. Medium is
+  where a new install starts: it keeps at most 36 dive splash drops alive (Light 12, Full as many as the game makes), which
+  helps the speed (medium.ini, light.ini).
+  The choices are saved in settings.ini.
   Set show_menu=no in it to skip the screen; hold SELECT while the game starts to bring it back.
 
-Differences from the desktop game: the screen ripple effect when diving is not drawn.
+Differences from the desktop game: the ripple when diving is drawn by the processor, with slightly harder edges, and the
+aim arrow is a little larger so that its direction reads at this resolution (nodes.ini). The screen is not darkened
+while she is submerged; instead she sinks into the ground as a dark, smoky shape (shadow.gd).
 
 Files this port writes (in its own folder): save/, settings.ini, log.txt (last run), log.prev.txt.
-Diagnostics: create an empty file named "debug" in this folder to get timing, memory and benchmark lines in log.txt.
+Diagnostics: create an empty file named "debug" in this folder to get timing, memory and profile lines in log.txt.

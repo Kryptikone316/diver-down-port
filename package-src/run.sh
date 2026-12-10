@@ -32,12 +32,12 @@ export XDG_DATA_HOME="$PORT_DIR/save"
 export XDG_CONFIG_HOME="$PORT_DIR/save"
 export HOME="$PORT_DIR/save"
 
-# Diagnostics are off unless a file named "debug" is in this folder: then the log gets frame timing, memory and
-# a micro benchmark, and is pushed to the card every second so that it survives a lock-up of the device.
+# Diagnostics are off unless a file named "debug" is in this folder: then the log gets frame timing, memory and a
+# profile of where the time goes, and is pushed to the card every second so that it survives a lock-up of the device.
 SYNCER=
 if [ -f "$PORT_DIR/debug" ]; then
     export PT_MEMLOG=1
-    export PT_BENCH=1
+    export PT_PROFILE=1
     ( while :; do sync; sleep 1; done ) &
     SYNCER=$!
 fi

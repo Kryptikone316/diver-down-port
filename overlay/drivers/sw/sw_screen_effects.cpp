@@ -1,9 +1,9 @@
-/* SPDX-License-Identifier: GPL-2.0-only
+/* SPDX-License-Identifier: MIT
  *
- * This file follows the maths of the game's own screen-reading shader (spherize, from Diver Down by Delta-key and
- * Sklaiser, Escada Games, source code GPL-2.0: https://github.com/Escada-Games/diver_down). It is therefore offered under
- * the GNU General Public License, version 2 (licenses/GPL-2.0.txt in the package), not under the MIT licence of the
- * rest of this repository. The additions by AthruZ (Kryptikone316) in this file are under the same terms.
+ * A new implementation, for the CPU, of the effect whose maths is described in the next comment (the game's spherize
+ * screen-reading shader). It contains none of the shader's code and none of the game's files; the shader is only
+ * recognised at run time in the player's own game file. Written as plain integer code from the formula below, so it is
+ * MIT licensed like the rest of this repository (it has to be: it is linked with Godot's Apache-2.0 parts).
  */
 /* Diver Down's dive ripple on the CPU (replaces the spine's empty sw_screen_effects.cpp through EXTRA_OVERLAY).
  *

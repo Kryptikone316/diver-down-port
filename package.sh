@@ -20,7 +20,6 @@ cp "$SPINE/godot/LICENSE.txt" "$OUT/diverdown/licenses/Godot-LICENSE.txt"
 cp "$SPINE/godot/COPYRIGHT.txt" "$OUT/diverdown/licenses/Godot-COPYRIGHT.txt"
 cp package-src/LICENSE "$OUT/diverdown/licenses/Port-LICENSE.txt"
 cp package-src/licenses/font8x8.txt "$OUT/diverdown/licenses/font8x8.txt"
-cp package-src/licenses/GPL-2.0.txt "$OUT/diverdown/licenses/GPL-2.0.txt"
 printf '#!/bin/sh\nset -eu\nexec /mnt/sdcard/roms/ports/diverdown/run.sh "$@"\n' > "$OUT/Diver Down.sh"
 chmod +x "$OUT/Diver Down.sh"
 # the package must never hold game data

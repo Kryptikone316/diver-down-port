@@ -1,4 +1,5 @@
 extends Node2D
+# SPDX-License-Identifier: MIT (written for this port, see licenses/Port-LICENSE.txt)
 # A shadow that sinks into solid matter and rises out of it again. Written for this port: the game darkens the whole
 # screen while she is under the surface, which costs too much on this device, so that shade is switched off (nodes.ini)
 # and the idea is shown on her instead. The game's own files are not changed; nodes.ini adds this node to the player.

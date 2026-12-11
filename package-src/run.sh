@@ -2,27 +2,18 @@
 set -u
 
 PORT_DIR=/mnt/sdcard/roms/ports/diverdown
-cd "$PORT_DIR"
+if ! /mnt/sdcard/cubegm/port_check.sh \
+    diverdown \
+    https://github.com/tzubertowski/TreeFrogUI_PortsCollection/blob/main/docs/setup/diverdown.md \
+    /mnt/sdcard/frogui/port-help/diverdown.png \
+    "$PORT_DIR" gamedata/diverDown.pck; then exit 0; fi
 rm -f /mnt/sdcard/cubegm/port_error.txt
+cd "$PORT_DIR"
 export LD_LIBRARY_PATH=/mnt/sdcard/cubegm/lib:/mnt/sdcard/cubegm/usr/lib:${LD_LIBRARY_PATH:-}
 
 # The game data is NOT part of this port. Put the game's own diverDown.pck (version 1.1 or later, from the Linux
 # download on https://escada-games.itch.io/diver-down) in gamedata/ (see README.txt).
-PCK=
-for f in "$PORT_DIR/gamedata/diverDown.pck" "$PORT_DIR/diverDown.pck"; do
-    if [ -f "$f" ]; then PCK=$f; break; fi
-done
-if [ -z "$PCK" ]; then
-    # same "game data missing" help screen the other ports use
-    if [ -x /mnt/sdcard/cubegm/port_check.sh ]; then
-        /mnt/sdcard/cubegm/port_check.sh diverdown \
-            https://escada-games.itch.io/diver-down \
-            /mnt/sdcard/frogui/port-help/diverdown.png \
-            "$PORT_DIR/gamedata" diverDown.pck
-    fi
-    echo "Diver Down: game data (diverDown.pck) not found in $PORT_DIR/gamedata" > log.txt
-    exit 0
-fi
+PCK="$PORT_DIR/gamedata/diverDown.pck"
 
 # Sound is chosen on the settings screen the program shows before the game starts; it is kept in settings.ini next to
 # this script. game.ini (screen text, frame size) and keymap.ini (button layout) are read from here too.
